@@ -1,0 +1,56 @@
+{
+  "_readme": "One entry per published rule set: sing/rs/<name>.json and .srs. Sources: geosite:/geoip: from MetaCubeX (v2fly / Loyalsoldier based, updated daily), local: from rules/local. 'domain_only' drops IP entries (for DNS rules). 'min' is the smallest entry count accepted before publishing.",
+
+  "YouTube":          { "from": ["geosite:youtube"], "min": 50 },
+  "Twitch":           { "from": ["geosite:twitch", "local:Twitch-extra"], "min": 10 },
+  "Spotify":          { "from": ["geosite:spotify"], "min": 10 },
+  "Netflix":          { "from": ["geosite:netflix", "geoip:netflix"], "min": 50 },
+  "Reddit":           { "from": ["geosite:reddit"], "min": 5 },
+  "Instagram":        { "from": ["geosite:instagram", "local:Instagram-extra"], "min": 20 },
+  "Discord":          { "from": ["geosite:discord"], "min": 10 },
+  "Telegram":         { "from": ["geosite:telegram", "geoip:telegram"], "min": 20 },
+  "TelegramSG":       { "from": ["local:TelegramSG"] },
+  "TelegramUS":       { "from": ["local:TelegramUS"] },
+  "TelegramNL":       { "from": ["local:TelegramNL"] },
+
+  "OpenAI":           { "from": ["geosite:openai", "local:OpenAI-extra"], "min": 20 },
+  "Claude":           { "from": ["geosite:anthropic"], "min": 5 },
+  "Gemini":           { "from": ["geosite:google-gemini", "local:Gemini-extra"], "min": 20 },
+
+  "Google":           { "from": ["geosite:google", "geoip:google"], "min": 500 },
+  "Microsoft":        { "from": ["geosite:microsoft"], "min": 300 },
+  "Apple":            { "from": ["geosite:apple"], "min": 300 },
+  "Adobe":            { "from": ["geosite:adobe"], "min": 50 },
+  "Game":             { "from": ["geosite:category-games"], "min": 300 },
+
+  "WeChat":           { "from": ["local:WeChat"] },
+  "Douyin":           { "from": ["local:Douyin"] },
+  "NetEaseMusic":     { "from": ["local:NetEaseMusic"] },
+  "FakeLocationBiliBili":    { "from": ["local:FakeLocationBiliBili"] },
+  "FakeLocationXiaoHongShu": { "from": ["local:FakeLocationXiaoHongShu"] },
+
+  "Lan":              { "from": ["geosite:private", "geoip:private", "local:Lan-extra"], "min": 50 },
+  "ChinaMax":         { "from": ["geosite:cn"], "min": 50000 },
+  "ChinaMax-Resolve": { "from": ["geosite:cn"], "domain_only": true, "min": 50000 },
+  "ChinaIPs":         { "from": ["geoip:cn"], "min": 3000 },
+  "Global":           { "from": ["geosite:geolocation-!cn", "geoip:telegram"], "min": 10000 },
+  "Global-Resolve":   { "from": ["geosite:geolocation-!cn"], "domain_only": true, "min": 10000 },
+
+  "Hijacking":             { "from": ["local:Hijacking"] },
+  "Hijacking-Resolve":     { "from": ["local:Hijacking"], "domain_only": true },
+  "HijackingPlus":         { "from": ["local:HijackingPlus"] },
+  "HijackingPlus-Resolve": { "from": ["local:HijackingPlus"], "domain_only": true },
+  "BlockHttpDNS":     { "from": ["geosite:category-httpdns-cn", "local:BlockHttpDNS-extra"], "min": 30 },
+  "BlockHttpDNSPlus": { "from": ["local:BlockHttpDNSPlus"] },
+
+  "adg": {
+    "adguard": {
+      "required": ["https://raw.githubusercontent.com/ppfeufer/adguard-filter-list/master/blocklist"],
+      "optional": [
+        "https://raw.githubusercontent.com/Turtlecute33/Toolz/master/src/d3host.adblock",
+        "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt"
+      ]
+    },
+    "min": 1000
+  }
+}

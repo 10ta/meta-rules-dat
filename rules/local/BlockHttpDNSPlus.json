@@ -1,0 +1,22 @@
+{
+  "_note": "Frozen from blackmatrix7/ios_rule_script (archived 2026-10-27); no maintained upstream equivalent.",
+  "version": 2,
+  "rules": [
+    {
+      "domain_keyword": [
+        "api-dns",
+        "api.dns",
+        "apidns",
+        "dns-api",
+        "dns.api",
+        "dnsapi",
+        "http-dns",
+        "http.dns",
+        "httpdns",
+        "https-dns",
+        "https.dns",
+        "httpsdns"
+      ]
+    }
+  ]
+}

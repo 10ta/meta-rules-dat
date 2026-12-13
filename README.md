@@ -1,128 +1,110 @@
-## **下载地址**：
+**English** · [简体中文](README.zh-CN.md)
 
-| 文件名              | Github release                                                                                                            | JSdelivr                                                                                                                           | JSdelivr-CF                                                                                                                              |
-|---------------------|---------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| country.mmdb        | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb)                                 | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb)                                                  | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb)                                                  |
-| geoip.dat           | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat)                                    | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat)                                                       | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat)                                                       |
-| geoip.db            | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.db)                                     | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.db)                                                        | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.db)                                                        |
-| geoip.metadb        | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb)                                 | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb)                                                    | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb)                                                    |
-| country-lite.mmdb   | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country-lite.mmdb)                            | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country-lite.mmdb)                                               | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country-lite.mmdb)                                               |
-| geoip-lite.dat      | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.dat)                               | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.dat)                                                  | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.dat)                                                  |
-| geoip-lite.db       | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.db)                                | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.db)                                                   | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.db)                                                   |
-| geoip-lite.mmdb     | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip-lite.mmdb)                              | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.mmdb)                                                 | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip-lite.mmdb)                                                 |
-| geosite.dat         | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat)                                  | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat)                                                     | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat)                                                     |
-| geosite.db          | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.db)                                   | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.db)                                                      | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.db)                                                      |
-| geosite-lite.dat    | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite-lite.dat)                             | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite-lite.dat)                                                 | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite-lite.dat)                                                 |
-| geosite-lite.db     | [下载](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite-lite.db)                              | [下载](https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite-lite.db)                                                 | [下载](https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite-lite.db)                                                 |
+# meta-rules-dat (10ta fork)
 
-### **rule-set**
+A fork of [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) that publishes a small, curated set of sing-box rule sets (`.srs` plus readable `.json`) built daily from maintained upstreams.
 
-由此分支获取： [meta branch](https://github.com/MetaCubeX/meta-rules-dat/tree/meta)
-
-## **country.mmdb,geoip.dat,geoip.db 内容**
-
-同 [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
-
-- 新增类别（方便有特殊需求的用户使用）：
-  - `geoip:cloudflare`
-  - `geoip:cloudfront`
-  - `geoip:facebook`
-  - `geoip:fastly`
-  - `geoip:google`
-  - `geoip:netflix`
-  - `geoip:telegram`
-  - `geoip:twitter`
-
-## **country-lite.mmdb,geoip-lite.dat,geoip-lite.db 内容**
-
-国家仅包含 CN/JP,精简体积,替换一些类别
-
-- 新增类别（方便有特殊需求的用户使用）：
-  - `geoip:cloudflare`
-  - `geoip:cloudfront`
-  - `geoip:facebook`
-  - `geoip:bilibili`
-  - `geoip:google`
-  - `geoip:netflix`
-  - `geoip:telegram`
-  - `geoip:twitter`
-  - `geoip:apple`
-
-## **geosite.dat,geosite.db 内容**
-
-用法同 [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
-
-- `geosite:category-ads-all` 仅使用域名作为广告拦截用途作用有限，因此不作额外域名添加
-- `geosite:cn` 源替换为 [ios_rule_script/ChinaMax_Domain](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/ChinaMax)
-- `geosite:onedrive` 合并 [ios_rule_script/OneDrive](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/OneDrive)
-- `geosite:steam@cn` 合并 [ios_rule_script/SteamCN](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/SteamCN) 的内数据
-- 新增类别 - `geosite:biliintl` 来源 [biliintl](https://raw.githubusercontent.com/xishang0128/rules/main/biliintl.list) - `geosite:tracker` 来源 [TrackersList](https://trackerslist.com/#/zh)以及[blackmatrix7
-  /
-  ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/PrivateTracker)
-
-## **geosite-lite.dat,geosite-lite.db 内容**
-
-仅包含常用集合,cn 为精简集合,可能不全
-集合内容均来自 https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash
-
-集合包含 `abema / apple / applemusic / bilibili / biliintl / bahamut / cn / ehentai / google / github / microsoft / netflix / openai / onedrive / pixiv / proxy / spotify / telegram / twitter / tiktok / youtube / proxymedia`
-
-## **示例**
-
-```yaml
-rule-providers:
-  cn:
-    behavior: domain
-    interval: 86400
-    path: ./provider/rule-set/cn_domain.yaml
-    type: http
-    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/cn_domain.yaml"
-
-rules:
-  - RULE-SET,cn,DIRECT
-  - GEOSITE,category-ads-all,REJECT
-  - GEOSITE,private,DIRECT
-  - GEOSITE,youtube,PROXY
-  - GEOSITE,google,PROXY
-  - GEOSITE,twitter,PROXY
-  - GEOSITE,pixiv,PROXY
-  - GEOSITE,category-scholar-!cn,PROXY
-  - GEOSITE,biliintl,PROXY
-  - GEOSITE,onedrive,DIRECT
-  - GEOSITE,microsoft@cn,DIRECT
-  - GEOSITE,apple-cn,DIRECT
-  - GEOSITE,steam@cn,DIRECT
-  - GEOSITE,category-games@cn,DIRECT
-  - GEOSITE,geolocation-!cn,PROXY
-  - GEOSITE,cn,DIRECT
-
-  #GEOIP规则
-  - GEOIP,private,DIRECT,no-resolve
-  - GEOIP,telegram,PROXY
-  - GEOIP,JP,PROXY
-  - GEOIP,CN,DIRECT
-  - DST-PORT,80/8080/443/8443,PROXY
-  - MATCH,DIRECT
+```text
+https://raw.githubusercontent.com/10ta/meta-rules-dat/sing/rs/Telegram.srs    ← use in sing-box
+https://raw.githubusercontent.com/10ta/meta-rules-dat/sing/rs/Telegram.json   ← same content, plain text
 ```
 
-## 辅助工具
+## Contents
 
-https://github.com/MetaCubeX/geo
+- [💡 Why](#-why)
+- [🚀 Quick Start](#-quick-start)
+- [🔧 Configuration](#-configuration)
+- [🧠 How It Works](#-how-it-works)
+- [🔀 Upstream & Differences](#-upstream--differences)
+- [📁 Project Structure](#-project-structure)
+- [🔨 Development](#-development)
+- [📚 Documentation](#-documentation)
+- [📄 License](#-license)
 
-🗺 An easy way to manage all your Geo resources.
+## 💡 Why
 
-## 致谢
+The configs this repo serves used service lists from `blackmatrix7/ios_rule_script` ("bm7"). That repository was archived on 2026-10-27, so those lists no longer change. This fork now builds each rule set from `geosite` / `geoip` data that MetaCubeX regenerates every day from v2fly and Loyalsoldier. Lists with no maintained equivalent are kept as frozen files in this repo.
 
-- [@Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip)
-- [@v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)
-- [@Loyalsoldier/domain-list-custom](https://github.com/Loyalsoldier/domain-list-custom)
-- [@felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list)
-- [@gfwlist/gfwlist](https://github.com/gfwlist/gfwlist)
-- [@cokebar/gfwlist2dnsmasq](https://github.com/cokebar/gfwlist2dnsmasq)
-- [@Loyalsoldier/cn-blocked-domain](https://github.com/Loyalsoldier/cn-blocked-domain)
-- [@AdblockPlus/EasylistChina+Easylist.txt](https://easylist-downloads.adblockplus.org/easylistchina+easylist.txt)
-- [@AdGuard/DNS-filter](https://kb.adguard.com/en/general/adguard-ad-filters#dns-filter)
-- [@PeterLowe/adservers](https://pgl.yoyo.org/adservers)
-- [@DanPollock/hosts](https://someonewhocares.org/hosts)
-- [@crazy-max/WindowsSpyBlocker](https://github.com/crazy-max/WindowsSpyBlocker)
-- [@blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
+## 🚀 Quick Start
+
+1. Pick a rule set name from [rules/manifest.json](rules/manifest.json), for example `Telegram`.
+2. Add it to a sing-box config:
+
+   ```json
+   {
+     "tag": "Telegram",
+     "type": "remote",
+     "format": "binary",
+     "url": "https://raw.githubusercontent.com/10ta/meta-rules-dat/sing/rs/Telegram.srs"
+   }
+   ```
+
+3. Run `sing-box check -c config.json`. It prints nothing when the config is valid.
+
+To see what a rule set contains, open the same URL with `.json` instead of `.srs`.
+
+## 🔧 Configuration
+
+Each key in [rules/manifest.json](rules/manifest.json) becomes `rs/<key>.srs` and `rs/<key>.json`.
+
+| Field | Meaning |
+|---|---|
+| `from` | Sources merged by union: `geosite:<name>`, `geoip:<name>` (MetaCubeX `geo/`), `local:<name>` (`rules/local/<name>.json`) |
+| `exclude` | Sources whose entries are removed after the union (optional) |
+| `domain_only` | Drop IP entries, for rule sets used in DNS rules (the `-Resolve` sets) |
+| `min` | Smallest entry count accepted; below it the build fails and nothing is published |
+| `adguard` | `required` / `optional` filter-list URLs converted with `sing-box rule-set convert --type adguard` |
+
+## 🧠 How It Works
+
+[.github/workflows/build.yml](.github/workflows/build.yml) runs in three cases: daily at 06:17 UTC+8, on manual dispatch, and on pushes that touch `rules/`, `scripts/` or the workflow itself.
+
+1. Clone the MetaCubeX `sing` branch (geosite, geoip, asn).
+2. Install the latest stable sing-box.
+3. Run [scripts/compose.py](scripts/compose.py). It merges the sources, writes `.json`, and compiles `.srs`. The build fails if any of these happens: a set is below its `min`; a set shrank by more than half since the last publish; any compile fails.
+4. Force-push the `sing` branch, only if any rule set changed. Branch layout:
+   - `rs/`: own rule sets;
+   - `bm7/`: a copy of `rs/`, so old URLs keep working;
+   - `geo/`, `geo-lite/`, `asn/`: mirrored from upstream.
+5. Re-enable the workflow through the API, so GitHub does not suspend the schedule after 60 days without commits.
+
+## 🔀 Upstream & Differences
+
+| | MetaCubeX/meta-rules-dat | This fork |
+|---|---|---|
+| geosite / geoip data | Built from v2fly, Loyalsoldier and others | Mirrored from MetaCubeX `sing`, not rebuilt |
+| `.dat` / `.db` / `.mmdb`, `meta` branch, release | Published | Not published (the old `release` and `meta` branches are left as they are) |
+| Service rule sets | — | `rs/`, built from [rules/manifest.json](rules/manifest.json) |
+| bm7 lists | Still read from the archived repo | Replaced by geosite / geoip; leftovers frozen in [rules/local/](rules/local/) |
+
+The fork does not merge upstream `master`. It follows upstream through its published `sing` branch, every build.
+
+## 📁 Project Structure
+
+```text
+.github/workflows/build.yml   daily build and publish
+rules/manifest.json           what to publish and from which sources
+rules/local/*.json            frozen bm7 lists, supplements and own lists (sing-box source format)
+scripts/compose.py            merge, check, write .json, compile .srs
+```
+
+## 🔨 Development
+
+Prerequisites: Python 3.9+, sing-box in `PATH`, a local copy of the MetaCubeX `geo/` directory.
+
+```bash
+git clone --depth 1 --branch sing --filter=blob:none --sparse https://github.com/MetaCubeX/meta-rules-dat.git upstream
+git -C upstream sparse-checkout set geo
+python3 scripts/compose.py --manifest rules/manifest.json --local rules/local --geo upstream/geo --out out
+```
+
+Success prints a table of rule sets with their entry counts, and `out/` holds the `.json` and `.srs` files. The `adg` entry downloads about 35 MB of filter lists.
+
+## 📚 Documentation
+
+- [AGENTS.md](AGENTS.md): notes for AI coding agents and maintainers.
+- [rules/manifest.json](rules/manifest.json): the list of published rule sets.
+
+## 📄 License
+
+GPL-3.0, inherited from [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat). See [LICENSE](LICENSE). Rule data belongs to its upstream projects: v2fly/domain-list-community, Loyalsoldier, blackmatrix7/ios_rule_script, and the AdGuard filter lists named in the manifest.

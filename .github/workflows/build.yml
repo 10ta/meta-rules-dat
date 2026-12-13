@@ -1,0 +1,110 @@
+name: Build rule sets
+
+on:
+  workflow_dispatch:
+    inputs:
+      sb_version:
+        description: "sing-box version to compile with, e.g. 1.13.0 (empty = latest stable)"
+        required: false
+        default: ""
+  schedule:
+    # 06:17 UTC+8. Off the hour on purpose: GitHub delays or drops top-of-hour cron runs under load.
+    - cron: "17 22 * * *"
+  push:
+    branches: [master]
+    paths:
+      - "rules/**"
+      - "scripts/**"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: write # force-push the sing branch
+  actions: write # keepalive: re-enable this workflow so the schedule survives 60 days without commits
+
+concurrency:
+  group: build-rule-sets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # geo/, geo-lite/, asn/ come straight from MetaCubeX (rebuilt daily from v2fly and Loyalsoldier).
+      # This repo used to rebuild the same thing; mirroring it removes ~20 fragile steps.
+      - name: Fetch upstream rule sets (MetaCubeX sing branch)
+        run: |
+          git clone -q --depth 1 --branch sing https://github.com/MetaCubeX/meta-rules-dat.git upstream
+          rm -rf upstream/.git upstream/bm7
+          n=$(find upstream/geo/geosite -name '*.srs' | wc -l)
+          echo "upstream geosite rule sets: $n"
+          [ "$n" -ge 1000 ] || { echo "::error::upstream geo/geosite has only $n rule sets"; exit 1; }
+
+      - name: Fetch currently published rule sets (shrink check)
+        run: |
+          git clone -q --depth 1 --branch sing --filter=blob:none --sparse \
+            "https://github.com/${GITHUB_REPOSITORY}.git" prev && git -C prev sparse-checkout set rs \
+            || { echo "no previous sing branch"; mkdir -p prev/rs; }
+
+      - name: Install sing-box
+        env:
+          INPUT_SB_VERSION: ${{ inputs.sb_version }}
+        run: |
+          v="${INPUT_SB_VERSION#v}"
+          [ -n "$v" ] || v=$(gh release view --repo SagerNet/sing-box --json tagName -q '.tagName | ltrimstr("v")')
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::bad sing-box version '$v'"; exit 1; }
+          curl -fsSL --retry 3 -o sb.tar.gz \
+            "https://github.com/SagerNet/sing-box/releases/download/v${v}/sing-box-${v}-linux-amd64.tar.gz"
+          mkdir sb && tar -xzf sb.tar.gz -C sb
+          install -m 755 "$(find sb -type f -name sing-box | head -n 1)" ./sing-box-bin
+          ./sing-box-bin version
+
+      - name: Compose own rule sets
+        run: |
+          python3 scripts/compose.py \
+            --manifest rules/manifest.json --local rules/local \
+            --geo upstream/geo --prev prev/rs --out out --sing-box ./sing-box-bin
+
+      - name: Assemble sing branch
+        run: |
+          mkdir publish
+          cp -a upstream/. publish/
+          cp -a out publish/rs
+          # Old URLs .../sing/bm7/<Name>.srs keep working until every config points at rs/.
+          cp -a out publish/bm7
+          cat > publish/README.md <<EOF
+          # sing branch
+
+          - \`rs/\`: rule sets built from [rules/manifest.json](https://github.com/${GITHUB_REPOSITORY}/blob/master/rules/manifest.json). Every \`.srs\` has a \`.json\` next to it with the same content in plain text.
+          - \`bm7/\`: copy of \`rs/\` for configs that still use the old path.
+          - \`geo/\`, \`geo-lite/\`, \`asn/\`: mirrored from [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/sing).
+
+          Built $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M') (UTC+8) from master ${GITHUB_SHA::7}.
+          EOF
+
+      - name: Publish (only when something changed)
+        working-directory: publish
+        run: |
+          git init -q -b sing
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          new_tree=$(git write-tree)
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          # README carries the build time, so compare everything except it
+          old=$(git fetch -q --depth 1 origin sing 2>/dev/null && git ls-tree origin/sing | grep -v 'README.md$' | sha256sum || true)
+          now=$(git ls-tree "$new_tree" | grep -v 'README.md$' | sha256sum)
+          if [ "$old" = "$now" ]; then
+            echo "no rule set changed; sing branch left as is"
+            exit 0
+          fi
+          git commit -q -m "Released on $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+          git push -q -f origin sing
+
+      - name: Keep the schedule alive
+        if: always()
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/enable" || true

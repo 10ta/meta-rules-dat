@@ -1,0 +1,13 @@
+{
+  "_note": "Entries the archived bm7 Lan list had beyond geosite:private, geoip:private; kept on purpose.",
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "acl4.ssr",
+        "p.to",
+        "wifi.cmcc"
+      ]
+    }
+  ]
+}

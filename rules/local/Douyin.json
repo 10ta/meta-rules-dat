@@ -1,0 +1,29 @@
+{
+  "_note": "Moved from the inline 🪗 Douyin rule set in the client configs.",
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "ecombdapi.com",
+        "snssdk.com",
+        "sso.douyin.com",
+        "www.douyin.com",
+        "zijieapi.com"
+      ],
+      "domain_keyword": [
+        "-core-c-hl",
+        "-core-c-lf",
+        "-normal-c-hl",
+        "-normal-c-lf",
+        "-normal-hl",
+        "-normal-lf",
+        "core-c-lq",
+        "core-lq",
+        "normal-c-lq",
+        "normal-lq",
+        "search-lq",
+        "search-quic-lq"
+      ]
+    }
+  ]
+}

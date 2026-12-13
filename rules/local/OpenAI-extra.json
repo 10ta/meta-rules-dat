@@ -1,0 +1,35 @@
+{
+  "_note": "Entries the archived bm7 OpenAI list had beyond geosite:openai; kept on purpose.",
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "openai-api.arkoselabs.com",
+        "static.cloudflareinsights.com"
+      ],
+      "domain_suffix": [
+        "ai.com",
+        "algolia.net",
+        "api.statsig.com",
+        "auth0.com",
+        "client-api.arkoselabs.com",
+        "events.statsigapi.net",
+        "featuregates.org",
+        "identrust.com",
+        "intercom.io",
+        "intercomcdn.com",
+        "launchdarkly.com",
+        "observeit.net",
+        "segment.io",
+        "sentry.io",
+        "stripe.com"
+      ]
+    },
+    {
+      "ip_cidr": [
+        "24.199.123.28/32",
+        "64.23.132.171/32"
+      ]
+    }
+  ]
+}

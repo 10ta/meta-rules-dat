@@ -1,0 +1,11 @@
+{
+  "_note": "Short-link domain missing from geosite:instagram.",
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "instagr.am"
+      ]
+    }
+  ]
+}
