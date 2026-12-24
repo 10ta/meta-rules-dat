@@ -1,0 +1,37 @@
+{
+  "_note": "Own additions beyond geosite:anthropic: Anthropic IP ranges, Anthropic hosts on third-party platforms, and the support, telemetry, payment, captcha and identity-check services Claude uses.",
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "anthropic-com.ghost.io",
+        "anthropic.auth0.com",
+        "anthropic.com.cdn.cloudflare.net",
+        "browser-intake-us5-datadoghq.com",
+        "challenges.cloudflare.com",
+        "fcmtoken.googleapis.com",
+        "hcaptcha.com",
+        "intercom-messenger.com",
+        "intercom.io",
+        "intercomassets.com",
+        "intercomcdn.com",
+        "r.stripe.com",
+        "siftscience.com",
+        "statsigapi.net",
+        "us.sentry.io",
+        "us5.datadoghq.com",
+        "usefathom.com",
+        "withpersona.com",
+        "yoti.com"
+      ]
+    },
+    {
+      "ip_cidr": [
+        "153.61.208.0/20",
+        "153.61.224.0/22",
+        "160.79.104.0/21",
+        "34.8.0.0/16"
+      ]
+    }
+  ]
+}

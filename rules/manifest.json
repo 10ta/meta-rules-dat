@@ -14,7 +14,7 @@
   "TelegramNL":       { "from": ["local:TelegramNL"] },
 
   "OpenAI":           { "from": ["geosite:openai", "local:OpenAI-extra"], "min": 20 },
-  "Claude":           { "from": ["geosite:anthropic"], "min": 5 },
+  "Claude":           { "from": ["geosite:anthropic", "local:Claude-extra"], "min": 28 },
   "Gemini":           { "from": ["geosite:google-gemini", "local:Gemini-extra"], "min": 20 },
 
   "Google":           { "from": ["geosite:google", "geoip:google"], "min": 500 },
